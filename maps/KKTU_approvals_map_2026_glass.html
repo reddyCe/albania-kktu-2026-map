@@ -97,13 +97,13 @@ details{margin:14px 4px 4px;font-size:14px}summary{cursor:pointer;padding:4px 0;
 #pos{min-width:74px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;font-weight:700}
 /* pins */
 .pin{width:60px;height:60px;cursor:pointer}
-.pin>div{position:relative;width:100%;height:100%;transform-origin:50% 73%;animation:pop .55s var(--spring);transition:transform .35s var(--spring)}
-.pin img{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 5px rgba(14,23,56,.32));pointer-events:none;user-select:none}
-@keyframes pop{from{transform:scale(0) translateY(18px)}}
-.pin:hover,.pin.hot{z-index:8}.pin:hover>div,.pin.hot>div{transform:scale(1.28)}
+.pin>div{position:relative;width:100%;height:100%;transform-origin:50% 73%;animation:pop .4s ease-out;transition:transform .28s ease}
+.pin img{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(14,23,56,.26));pointer-events:none;user-select:none}
+@keyframes pop{from{transform:scale(.6) translateY(6px);opacity:0}}
+.pin:hover,.pin.hot{z-index:8}.pin:hover>div,.pin.hot>div{transform:scale(1.12)}
 .pin.group{width:70px;height:70px}
-.pin.on{z-index:9}.pin.on>div{transform:scale(1.45)}
-.pin.on>div::before{content:"";position:absolute;left:10%;right:10%;top:51%;height:44%;border-radius:50%;border:3px solid var(--lime);box-shadow:0 0 0 1.5px rgba(14,23,56,.55);animation:rip 2.2s ease-out infinite}
+.pin.on{z-index:9}.pin.on>div{transform:scale(1.22)}
+.pin.on>div::before{content:"";position:absolute;left:10%;right:10%;top:51%;height:44%;border-radius:50%;border:2px solid var(--lime);box-shadow:0 0 0 1.5px rgba(14,23,56,.45);transform:scale(1.22);opacity:.92}
 @keyframes rip{from{transform:scale(.8);opacity:1}to{transform:scale(2.1);opacity:0}}
 .pin i{position:absolute;right:0;top:4px;min-width:25px;height:25px;padding:0 7px;border-radius:8px;background:var(--navy);color:#fff;font:800 13px/25px "Jakarta",sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
 .pin em{position:absolute;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%) scale(.92);opacity:0;pointer-events:none;width:max-content;max-width:210px;background:#fff;color:#0e1738;font:700 12.5px/1.25 "Jakarta",sans-serif;padding:7px 11px;border-radius:7px;box-shadow:0 10px 22px -8px rgba(14,23,56,.6);transition:opacity .18s;text-align:center}
@@ -176,7 +176,7 @@ body.nolist #top{left:16px}body.nolist .mapboxgl-ctrl-bottom-left,body.nolist .m
 const MAPBOX_TOKEN = "";
 {
 const $=i=>document.getElementById(i), A=JSON.parse($('data').textContent), IM=JSON.parse($('imgs').textContent), by=Object.fromEntries(A.map(a=>[a.id,a]));
-const CAT={home:['Housing','#ff5b3e'],tour:['Tourism','#ffb000'],public:['Public','#2f74ff'],energy:['Energy','#8a55ff'],ind:['Industry','#10b083']};
+const CAT={home:['Housing','#e8482e'],tour:['Tourism','#e0920a'],public:['Public','#2f66e0'],energy:['Energy','#7a47d6'],ind:['Industry','#0f9b74']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, phone=()=>innerWidth<=1010;
 const urls={}, img=k=>{if(!IM[k])return'';if(!urls[k]){const b=atob(IM[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);urls[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}return urls[k]};
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
@@ -192,16 +192,16 @@ const win=(x,y,z,w,d,h,nx,ny,nz,c)=>{let s='';const g=.28;for(let k=0;k<nz;k++){
 const blk=(x,y,z,w,d,h,c,nx,ny,nz,wc)=>box(x,y,z,w,d,h,c)+win(x,y,z,w,d,h,nx,ny,nz,wc);
 const seg=(a,b,c,w)=>{const[p,q]=[pr(...a).split(','),pr(...b).split(',')];return`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
 const ART={
- home:()=>blk(-17,-16,0,16,16,47,'#ff6b4a',2,2,6,'#ffd9cc')+blk(1,-11,0,16,20,27,'#fff1ea',2,3,4,'#ff9a80')+box(-15,5,0,10,10,2,'#5fcf7c')+`<circle cx="33.5" cy="60" r="7" fill="#35b866"/><circle cx="31.5" cy="57.5" r="4" fill="#7be08f"/>`,
- tour:()=>blk(-17,-17,0,14,33,31,'#fffaf0',2,4,4,'#66b6ff')+box(-18,-18,31,16,35,3,'#ffb000')+pg([[2,-16,.5],[16,-16,.5],[16,4,.5],[2,4,.5]],'#fff')+pg([[4,-14,.8],[14,-14,.8],[14,2,.8],[4,2,.8]],'#3cc3ff')+seg([9,12,0],[9,12,17],'#fff',2)+`<path d="M35 63a11 8 0 0 1 22 0z" transform="translate(0 1)" fill="#ff5b3e"/><path d="M42 64c0-5 2-8 4-9 2 1 4 4 4 9z" fill="#fff"/>`,
- public:()=>box(-18,-18,0,36,36,4,'#dfe8ff')+box(-11,-11,4,22,22,16,'#8fb2ff')+[-13,-5,3,11].map(v=>box(v,12,4,3,3,16,'#fff')).join('')+[-13,-5,3].map(v=>box(12,v,4,3,3,16,'#fff')).join('')+box(-18,-18,20,36,36,4,'#fff')+`<path d="M34 46a14 13 0 0 1 28 0a14 7 0 0 1-28 0z" fill="#2f74ff"/><path d="M38 44a10 9 0 0 1 9-8" stroke="#9fc0ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 33V17" stroke="#0e1738" stroke-width="1.8"/><path d="M48 17l13 4-13 5z" fill="#ff3b3b"/>`,
- ind:()=>`<circle cx="37" cy="13" r="5" fill="#fff"/><circle cx="44" cy="8" r="7" fill="#fff"/>`+box(-14,-16,0,7,7,48,'#ff7a5c')+box(-17,-7,0,34,22,13,'#19c394')+win(-17,-7,0,34,22,12,4,3,1,'#d9fff2')+[-17,-5.7,5.6].map(x=>pg([[x,15,13],[x+11.3,15,13],[x,15,24]],'#0d8f6b')+pg([[x,-7,24],[x,15,24],[x+11.3,15,13],[x+11.3,-7,13]],'#a5f3dc')).join(''),
+ home:()=>blk(-17,-16,0,16,16,47,'#dc5338',2,2,6,'#ffd9cc')+blk(1,-11,0,16,20,27,'#fff1ea',2,3,4,'#d57a60'),
+ tour:()=>blk(-17,-17,0,14,33,31,'#fffaf0',2,4,4,'#66b6ff')+box(-18,-18,31,16,35,3,'#dd9108')+pg([[2,-16,.5],[16,-16,.5],[16,4,.5],[2,4,.5]],'#fff')+pg([[4,-14,.8],[14,-14,.8],[14,2,.8],[4,2,.8]],'#3cc3ff')+seg([9,12,0],[9,12,17],'#fff',2),
+ public:()=>box(-18,-18,0,36,36,4,'#dfe8ff')+box(-11,-11,4,22,22,16,'#7fa0ea')+[-13,-5,3,11].map(v=>box(v,12,4,3,3,16,'#fff')).join('')+[-13,-5,3].map(v=>box(12,v,4,3,3,16,'#fff')).join('')+box(-18,-18,20,36,36,4,'#fff')+`<path d="M34 46a14 13 0 0 1 28 0a14 7 0 0 1-28 0z" fill="#2f66e0"/><path d="M38 44a10 9 0 0 1 9-8" stroke="#9fc0ff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ ind:()=>`<circle cx="37" cy="13" r="5" fill="#fff"/><circle cx="44" cy="8" r="7" fill="#fff"/>`+box(-14,-16,0,7,7,48,'#df6148')+box(-17,-7,0,34,22,13,'#12a97e')+win(-17,-7,0,34,22,12,4,3,1,'#d9fff2')+[-17,-5.7,5.6].map(x=>pg([[x,15,13],[x+11.3,15,13],[x,15,24]],'#0d8f6b')+pg([[x,-7,24],[x,15,24],[x+11.3,15,13],[x+11.3,-7,13]],'#a5f3dc')).join(''),
  sun:()=>[-17,0].map(x=>seg([x+3,-14,0],[x+3,-14,14],'#cfd6f5',2)+seg([x+3,14,0],[x+3,14,14],'#cfd6f5',2)+pg([[x,-18,20],[x,18,20],[x+15,18,5],[x+15,-18,5]],'#3f5bff','stroke="#fff" stroke-width="1.6" stroke-linejoin="round"')+pg([[x,-18,20],[x,-6,20],[x+15,-6,5],[x+15,-18,5]],'#6f8cff')+[-6,6].map(y=>seg([x,y,20],[x+15,y,5],'#fff',1)).join('')+seg([x+7.5,-18,12.5],[x+7.5,18,12.5],'#fff',1)).join('')+`<circle cx="72" cy="22" r="9" fill="#ffd21f"/><circle cx="69.500" cy="19.500" r="4" fill="#fff3a8"/>`,
- wind:s=>box(-6,-6,0,12,12,3,'#c9b5ff')+`<path d="M46 68L47.200 30h1.800L50.500 68z" fill="#fff" stroke="#b9c0e6" stroke-width=".8"/><g>${s?'<animateTransform attributeName="transform" type="rotate" from="0 48 30" to="360 48 30" dur="5s" repeatCount="indefinite"/>':''}${[8,128,248].map(r=>`<path d="M47 30C44.500 21 45.500 9 48 3c1.800 7 3 18 1.300 27z" fill="#fff" stroke="#8a55ff" stroke-width="1.100" transform="rotate(${r} 48 30)"/>`).join('')}</g><circle cx="48" cy="30" r="3.400" fill="#8a55ff"/>`,
- line:()=>{const c='#8a55ff',m='#5a2fd0';return[[-9,-9],[9,-9],[-9,9],[9,9]].map(([x,y])=>seg([x,y,0],[x*.18,y*.18,42],x+y>0?c:m,2.400)).join('')+seg([-9,9,0],[5,5,20],m,1.400)+seg([9,9,0],[-5,5,20],c,1.400)+seg([9,-9,0],[5,5,20],m,1.400)+[[30,15],[40,11]].map(([z,w])=>seg([-w,w,z],[w,-w,z],c,2.600)+seg([-w,w,z],[-w,w,z-5],'#ffb000',2.400)+seg([w,-w,z],[w,-w,z-5],'#ffb000',2.400)).join('')+`<path d="M52 10l-6 9h5l-3 8 8-10h-5l3-7z" fill="#ffd21f" stroke="#fff" stroke-width="1.200" stroke-linejoin="round"/>`}
+ wind:s=>box(-6,-6,0,12,12,3,'#c9b5ff')+`<path d="M46 68L47.200 30h1.800L50.500 68z" fill="#fff" stroke="#b9c0e6" stroke-width=".8"/><g>${s?'<animateTransform attributeName="transform" type="rotate" from="0 48 30" to="360 48 30" dur="5s" repeatCount="indefinite"/>':''}${[8,128,248].map(r=>`<path d="M47 30C44.500 21 45.500 9 48 3c1.800 7 3 18 1.300 27z" fill="#fff" stroke="#7a47d6" stroke-width="1.100" transform="rotate(${r} 48 30)"/>`).join('')}</g><circle cx="48" cy="30" r="3.400" fill="#7a47d6"/>`,
+ line:()=>{const c='#7a47d6',m='#5a2fd0';return[[-9,-9],[9,-9],[-9,9],[9,9]].map(([x,y])=>seg([x,y,0],[x*.18,y*.18,42],x+y>0?c:m,2.400)).join('')+seg([-9,9,0],[5,5,20],m,1.400)+seg([9,9,0],[-5,5,20],c,1.400)+seg([9,-9,0],[5,5,20],m,1.400)+[[30,15],[40,11]].map(([z,w])=>seg([-w,w,z],[w,-w,z],c,2.600)+seg([-w,w,z],[-w,w,z-5],'#dd9108',2.400)+seg([w,-w,z],[w,-w,z-5],'#dd9108',2.400)).join('')+`<path d="M52 10l-6 9h5l-3 8 8-10h-5l3-7z" fill="#ffd21f" stroke="#fff" stroke-width="1.200" stroke-linejoin="round"/>`}
 };
 const kind=a=>a.cat!='energy'?a.cat:/wind/i.test(a.t)?'wind':/kV/.test(a.t)?'line':'sun';
-const plate=(p,c)=>`<ellipse cx="48" cy="72" rx="42" ry="21" fill="${p=='E'?c:p=='S'?mix(c,.62):p=='A'?'rgba(255,255,255,.3)':'#fff'}" stroke="${p=='E'?'#fff':p?c:'#fff'}" stroke-width="${p=='A'?3:2.6}" ${p=='A'?'stroke-dasharray="7 5"':''}/>`;
+const plate=(p,c)=>`<ellipse cx="48" cy="72" rx="40" ry="18.5" fill="${p=='A'?'rgba(255,255,255,.32)':'#f2f4fb'}" stroke="${p=='S'?mix(c,.42):c}" stroke-width="${p=='A'?2.8:2.4}" ${p=='A'?'stroke-dasharray="6 5"':''}/>`;
 const cache={}, pic=(k,p='',c='#fff',spin)=>cache[k+p+c+!!spin]??='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">${p===null?'':plate(p,c)}${ART[k](spin)}</svg>`);
 const pend_i=(c,on)=>cache['p'+c+(on?1:0)]??='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><path d="M20 48C8 32 3.5 25 3.5 16.5a16.5 16.5 0 0 1 33 0C36.5 25 32 32 20 48z" fill="${on?'#0e1738':'#fff'}" stroke="${on?'#e6ff4b':'#8893b8'}" stroke-width="2.6" stroke-dasharray="${on?'0':'3.5 3'}"/><circle cx="20" cy="16.5" r="7" fill="${c}"/></svg>`);
 const key=(p,c='#6a7dff')=>`<svg viewBox="3 49 90 46" aria-hidden="true">${plate(p,c)}</svg>`;

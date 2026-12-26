@@ -9,6 +9,9 @@ embedded in a single HTML file.
 Source: the Territorial Development Agency, **azht.gov.al** (2026 KKTU agendas
 and decisions).
 
+**New to the KKTU?** See [docs/about-kktu.md](docs/about-kktu.md) for what the
+council is, what it approves, and how it differs from AZHT.
+
 ## View it
 
 Open **`maps/KKTU_approvals_map_2026_glass.html`** in Chrome, Edge or Safari.
